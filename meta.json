@@ -40,5 +40,12 @@
   "version": "31",
   "status": "working",
   "logo": "logo.png",
-  "icon": "⚡"
+  "icon": "⚡",
+  "provides": [
+    {
+      "what": "Mixing Bench",
+      "where": "index.html",
+      "use": "Copy the code from index.html (search for \"Mixing Bench\")"
+    }
+  ]
 }
