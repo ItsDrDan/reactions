@@ -583,7 +583,7 @@ body.course-3A .act-ref{display:none}
 </style><script src="https://itsdrdan.github.io/games/track.js" defer></script>
 
 <link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
-<script src="https://itsdrdan.github.io/games/brand/tour.v1.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
+<script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
 <style>/* sweep 2026-11-05: keep the top bar inside a 375px phone screen */@media(max-width:400px){.tb{gap:5px;padding:0 8px}.seg button{padding:6px 8px}.tb-streak{padding:5px 7px}.tb-btn{padding:6px 9px}.tb-brand img{width:46px;height:34px}}</style>
@@ -1910,12 +1910,11 @@ const c0=check;check=function(){const it=state.item,was=state.completed;c0();try
 const r0=reveal;reveal=function(){const was=state.completed;r0();try{if(!was&&state.assisted){if(state.ddQ)state.ddQ.ddRevealed=1;main(false);}}catch(e){}};
 const g=$('gateChoices'),g0=g.onclick;g.onclick=function(e){const it=state.item,was=state.completed;g0.call(this,e);try{if(state.item!==it)return;if($('feedback').classList.contains('bad'))main(false);else if(state.completed&&!was)main(!state.assisted);}catch(e){}};
 }catch(e){}})();
-/* first-time tour (games/brand/tour.v1.js): once per device for a new student; never over a ?mode= deep link (textbook boxes, Demo Library); 🧭 Tour replays it.
+/* first-time tour (games/brand/tour.v2.js): once per device for a new student; never over a ?mode= deep link (textbook boxes, Demo Library); 🧭 Tour replays it.
    Steps are picked when the tour starts, so only the parts on screen now are counted (the Mixing Bench hides the practice card). */
 if(window.ddTour)ddTour.init({id:'reactions',button:'#tourSlot',isNew:()=>!progress.xp&&!progress.solved&&!progress.assisted&&!Object.keys(progress.blitzBest||{}).length&&!Object.keys(progress.skills||{}).length,auto:()=>!new URLSearchParams(location.search).get('mode'),steps:()=>[
  ['#course','Pick your class first: <b>CHEM 3A</b> or <b>CHEM 1A</b>. It sets which problems you get.'],
- ['.modes','The modes. New? Start with <b>Balance</b>, then try <b>Predict</b> and <b>Net Ionic</b>.'],
- ['.modes [data-bench]','<b>Mixing Bench</b> is a lab. Pour two solutions, watch the ions, then write the net ionic equation.'],
+ ['.modes button','New? Start with <b>Balance</b>, then <b>Predict</b> and <b>Net Ionic</b>. <b>Mixing Bench</b> is a lab: pour two solutions and watch the ions.'],
  ['.mission-card','This box says your mission for the problem you are on. Read it first.'],
  ['#answerActions','<b>Check answer</b> when you are ready. <b>Hint</b> is free. <b>Show answer</b> shows it, but that problem earns no XP.'],
  ['#referenceCard','<b>Reference &amp; hints</b>: reaction recipes, the solubility chart, and strong acids and bases. The <b>Green Sheet</b> button at the top has the full sheet.'],
