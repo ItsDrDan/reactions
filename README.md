@@ -4,7 +4,7 @@ Dr. Dan's chemical reactions study game for CHEM 3A and CHEM 1A at Fresno City C
 
 Live: https://itsdrdan.github.io/reactions/  ·  Force a course in Canvas links with `?course=3A` or `?course=1A`. Open the Mixing Bench directly with `?mode=bench` (combine: `?course=3A&mode=bench`); `node tools/check-deeplink.js` tests it with Playwright.
 
-**Current version:** v35 (shared tour v2, shorter tour; v34 added the Mixing Bench)
+**Current version:** v36 (Next and Check keep the question on screen, also inside Canvas; v35 shared tour v2; v34 added the Mixing Bench)
 
 ## Mixing Bench (v34)
 
