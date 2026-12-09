@@ -4,7 +4,7 @@ Dr. Dan's chemical reactions study game for CHEM 3A and CHEM 1A at Fresno City C
 
 Live: https://itsdrdan.github.io/reactions/  ·  Force a course in Canvas links with `?course=3A` or `?course=1A`. Open the Mixing Bench directly with `?mode=bench` (combine: `?course=3A&mode=bench`); `node tools/check-deeplink.js` tests it with Playwright.
 
-**Current version:** v36 (Next and Check keep the question on screen, also inside Canvas; v35 shared tour v2; v34 added the Mixing Bench)
+**Current version:** v37 (OpenStax-style equations: a shown answer equation sits on its own centered line; v36 Next and Check keep the question on screen, also inside Canvas; v35 shared tour v2; v34 added the Mixing Bench)
 
 ## Mixing Bench (v34)
 
@@ -16,6 +16,8 @@ A fifth mode card. Each question pours two soluble salt solutions together:
 4. **Net ionic:** the student types the net ionic equation, graded by the same parser as Net Ionic mode. Mixes with no reaction get a choice question instead.
 
 About 70% of mixes form a precipitate. Pairs that course sheets call "slightly soluble" are left out, along with pairs that do not give a simple precipitate (Ca/Ag sulfate, Ca/Ba hydroxide, AgOH, Fe₂(CO₃)₃).
+
+Equation lines (v37): answer equations in Show answer, Blitz "coefficient of" explanations, Skill Check Prep answers and the Mixing Bench answer use the shared `games/brand/mathfmt.v1.js` centered line (`eqLine()` in index.html), breaking only before + or →. `node tools/check-mathfmt.js` runs every reaction (molecular, complete ionic, net ionic) and every bench answer through it and checks the wording is unchanged, nothing is italic, and no piece is too wide for a phone.
 
 Check: `node tools/check-bench.js` compares all 149 possible mixes with solubility rules written independently in the test. It also checks charge and atom balance, lowest terms, spectators, and that the parser grades a correct typed answer as right and a doubled or state-less one as wrong.
 
