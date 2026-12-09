@@ -594,6 +594,7 @@ body.course-3A .act-ref{display:none}
 /* Mixing Bench */
 body.bench-on .columns,body.bench-on #predictionCoursePanel,body.bench-on #ionicCoursePanel,body.bench-on #rrPractice{display:none!important}
 .modes{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important}
+.modes>.dd-group{grid-column:1/-1;margin:6px 0 0}.modes>.dd-group:first-child{margin-top:0}
 .modes button[data-bench]{--tint:#eaf7f3;--bg:#eaf7f3;--c1:#53c2a5;--c2:#3a9db3;--glow:#53c2a566}
 #benchCard{display:grid;gap:12px}#benchCard.hidden{display:none}
 .bench-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.bench-top h2{margin:0}
@@ -1915,11 +1916,16 @@ const c0=check;check=function(){const it=state.item,was=state.completed;c0();try
 const r0=reveal;reveal=function(){const was=state.completed;r0();try{if(!was&&state.assisted){if(state.ddQ)state.ddQ.ddRevealed=1;main(false);}}catch(e){}};
 const g=$('gateChoices'),g0=g.onclick;g.onclick=function(e){const it=state.item,was=state.completed;g0.call(this,e);try{if(state.item!==it)return;if($('feedback').classList.contains('bad'))main(false);else if(state.completed&&!was)main(!state.assisted);}catch(e){}};
 }catch(e){}})();
+/* learning order (button standard 2026-12-08): Learn → Practice → Test yourself. Moves the existing buttons (their handlers go with them);
+   data-mode keys and the ?mode= links are unchanged. Learn = Mixing Bench (lab), Practice = Balance / Predict / Net Ionic, Test yourself = Blitz (speed rounds + Skill Check Prep). */
+(function(){const m=document.querySelector('.modes');if(!m)return;const h=(n,t)=>{const e=document.createElement('h3');e.className='dd-group';e.innerHTML='<i>'+n+'</i>'+t;return e};
+ const bench=m.querySelector('[data-bench]'),blitz=m.querySelector('[data-blitz]'),prac=[...m.querySelectorAll('[data-mode]')];let n=0;
+ if(bench)m.append(h(++n,'Learn'),bench);m.append(h(++n,'Practice'),...prac);if(blitz)m.append(h(++n,'Test yourself'),blitz);})();
 /* first-time tour (games/brand/tour.v2.js): once per device for a new student; never over a ?mode= deep link (textbook boxes, Demo Library); 🧭 Tour replays it.
    Steps are picked when the tour starts, so only the parts on screen now are counted (the Mixing Bench hides the practice card). */
 if(window.ddTour)ddTour.init({id:'reactions',button:'#tourSlot',isNew:()=>!progress.xp&&!progress.solved&&!progress.assisted&&!Object.keys(progress.blitzBest||{}).length&&!Object.keys(progress.skills||{}).length,auto:()=>!new URLSearchParams(location.search).get('mode'),steps:()=>[
  ['#course','Pick your class first: <b>CHEM 3A</b> or <b>CHEM 1A</b>. It sets which problems you get.'],
- ['.modes button','New? Start with <b>Balance</b>, then <b>Predict</b> and <b>Net Ionic</b>. <b>Mixing Bench</b> is a lab: pour two solutions and watch the ions.'],
+ ['.modes','Modes go in learning order. <b>1 Learn</b>: the <b>Mixing Bench</b> lab, where you pour two solutions and watch the ions. <b>2 Practice</b>: <b>Balance</b>, then <b>Predict</b> and <b>Net Ionic</b>. <b>3 Test yourself</b>: <b>Blitz</b> speed rounds and <b>Skill Check Prep</b>.'],
  ['.mission-card','This box says your mission for the problem you are on. Read it first.'],
  ['#answerActions','<b>Check answer</b> when you are ready. <b>💡 Hint</b> is free. <b>👀 Show answer</b> shows it, but that problem earns no XP. When the problem is done, <b>Next question →</b> shows up right under the explanation.'],
  ['#new','Want a different problem? Tap <b>Skip ↻</b>.'],
