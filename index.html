@@ -595,6 +595,7 @@ body.course-3A .act-ref{display:none}
 body.bench-on .columns,body.bench-on #predictionCoursePanel,body.bench-on #ionicCoursePanel,body.bench-on #rrPractice{display:none!important}
 .modes{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important}
 .modes>.dd-group{grid-column:1/-1;margin:6px 0 0}.modes>.dd-group:first-child{margin-top:0}
+.modes button.active .dd-start{background:#fff;color:#3c47b8}
 .modes button[data-bench]{--tint:#eaf7f3;--bg:#eaf7f3;--c1:#53c2a5;--c2:#3a9db3;--glow:#53c2a566}
 #benchCard{display:grid;gap:12px}#benchCard.hidden{display:none}
 .bench-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.bench-top h2{margin:0}
@@ -1920,12 +1921,17 @@ const g=$('gateChoices'),g0=g.onclick;g.onclick=function(e){const it=state.item,
    data-mode keys and the ?mode= links are unchanged. Learn = Mixing Bench (lab), Practice = Balance / Predict / Net Ionic, Test yourself = Blitz (speed rounds + Skill Check Prep). */
 (function(){const m=document.querySelector('.modes');if(!m)return;const h=(n,t)=>{const e=document.createElement('h3');e.className='dd-group';e.innerHTML='<i>'+n+'</i>'+t;return e};
  const bench=m.querySelector('[data-bench]'),blitz=m.querySelector('[data-blitz]'),prac=[...m.querySelectorAll('[data-mode]')];let n=0;
- if(bench)m.append(h(++n,'Learn'),bench);m.append(h(++n,'Practice'),...prac);if(blitz)m.append(h(++n,'Test yourself'),blitz);})();
+ if(bench)m.append(h(++n,'Learn'),bench);m.append(h(++n,'Practice'),...prac);if(blitz)m.append(h(++n,'Test yourself'),blitz);
+ /* "Start here" on Balance for a new student (Dr. Dan 2026-12-09; matches the "New? Start with Balance" tip) */
+ /* the art script redraws each mode button, so the tag goes in the button's <b> title and is put back after any redraw */
+ const bal=m.querySelector('[data-mode="balance"]'),isNew=()=>{try{return !progress.xp&&!progress.solved&&!progress.assisted}catch(e){return false}};
+ const tag=()=>{if(!bal)return;const old=bal.querySelector('.dd-start');if(!isNew()){if(old)old.remove();return}if(old)return;const t=document.createElement('span');t.className='dd-start';t.textContent='Start here';const b=bal.querySelector('b');if(b)b.appendChild(t);else bal.insertBefore(t,bal.querySelector('small'));};
+ tag();if(bal&&'MutationObserver' in window)new MutationObserver(tag).observe(bal,{childList:true});addEventListener('load',tag);})();
 /* first-time tour (games/brand/tour.v2.js): once per device for a new student; never over a ?mode= deep link (textbook boxes, Demo Library); 🧭 Tour replays it.
    Steps are picked when the tour starts, so only the parts on screen now are counted (the Mixing Bench hides the practice card). */
 if(window.ddTour)ddTour.init({id:'reactions',button:'#tourSlot',isNew:()=>!progress.xp&&!progress.solved&&!progress.assisted&&!Object.keys(progress.blitzBest||{}).length&&!Object.keys(progress.skills||{}).length,auto:()=>!new URLSearchParams(location.search).get('mode'),steps:()=>[
  ['#course','Pick your class first: <b>CHEM 3A</b> or <b>CHEM 1A</b>. It sets which problems you get.'],
- ['.modes','Modes go in learning order. <b>1 Learn</b>: the <b>Mixing Bench</b> lab, where you pour two solutions and watch the ions. <b>2 Practice</b>: <b>Balance</b>, then <b>Predict</b> and <b>Net Ionic</b>. <b>3 Test yourself</b>: <b>Blitz</b> speed rounds and <b>Skill Check Prep</b>.'],
+ ['.modes','New? Start with <b>Balance</b> (it says <b>Start here</b>). Modes go in learning order. <b>1 Learn</b>: the <b>Mixing Bench</b> lab, where you pour two solutions and watch the ions. <b>2 Practice</b>: <b>Balance</b>, then <b>Predict</b> and <b>Net Ionic</b>. <b>3 Test yourself</b>: <b>Blitz</b> speed rounds and <b>Skill Check Prep</b>.'],
  ['.mission-card','This box says your mission for the problem you are on. Read it first.'],
  ['#answerActions','<b>Check answer</b> when you are ready. <b>💡 Hint</b> is free. <b>👀 Show answer</b> shows it, but that problem earns no XP. When the problem is done, <b>Next question →</b> shows up right under the explanation.'],
  ['#new','Want a different problem? Tap <b>Skip ↻</b>.'],
