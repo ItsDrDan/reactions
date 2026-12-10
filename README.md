@@ -4,7 +4,7 @@ Dr. Dan's chemical reactions study game for CHEM 3A and CHEM 1A at Fresno City C
 
 Live: https://itsdrdan.github.io/reactions/  ·  Force a course in Canvas links with `?course=3A` or `?course=1A`. Open the Mixing Bench directly with `?mode=bench` (combine: `?course=3A&mode=bench`); `node tools/check-deeplink.js` tests it with Playwright.
 
-**Current version:** v39 (class-method wording: Dr. Dan's solubility memory tricks, AANA, H.A.P., CBS and PBS, Ca.B.S., "not on the soluble list → insoluble", next to the green sheet, which stays the standard; balancing tips: polyatomic ions as a unit, zigzag, free element last, a 2 for odd counts; v38 Test Tube Lab; v37 OpenStax-style equations: a shown answer equation sits on its own centered line; v36 Next and Check keep the question on screen, also inside Canvas; v35 shared tour v2; v34 added the Mixing Bench)
+**Current version:** v40 (📋 "How we solve it in class" method cards from the shared `games/brand/methods.v1.js` under a shown or finished answer: balancing, reaction types, double displacement, solubility, net ionic, swap-drop; also in Skill Check Prep and the Mixing Bench; v39 class-method wording: Dr. Dan's solubility memory tricks, AANA, H.A.P., CBS and PBS, Ca.B.S., "not on the soluble list → insoluble", next to the green sheet, which stays the standard; balancing tips: polyatomic ions as a unit, zigzag, free element last, a 2 for odd counts; v38 Test Tube Lab; v37 OpenStax-style equations: a shown answer equation sits on its own centered line; v36 Next and Check keep the question on screen, also inside Canvas; v35 shared tour v2; v34 added the Mixing Bench)
 
 ## Mixing Bench (v34)
 
