@@ -615,14 +615,15 @@ body.tube-on .columns,body.tube-on #predictionCoursePanel,body.tube-on #ionicCou
 .columns{grid-template-columns:minmax(0,1fr)!important}
 .columns>aside{position:static!important}
 .columns>aside .reference{position:static!important;height:auto!important;max-height:none!important;margin:0!important}
-#practiceCard{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:24px;align-items:start}
+#practiceCard{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto repeat(16,auto) 1fr;column-gap:24px;align-items:start}
 #practiceCard>*{grid-column:1;min-width:0}
-#practiceCard>.pc-head,#practiceCard>.filter-row,#practiceCard>.mission-card{grid-column:1/-1}
-#practiceCard>.mode-directions{grid-column:2;grid-row:span 2;margin-top:0}
-#coefficientEntry{display:contents}
-#coefficientEntry>*{grid-column:1;min-width:0}
-#coefficientEntry>#atomCounter{grid-column:2;grid-row:span 3;margin-top:0}
+#practiceCard>.pc-head,#practiceCard>.filter-row{grid-column:1/-1}
+#practiceCard>.pc-side{grid-column:2;grid-row:3/-1;display:flex;flex-direction:column;gap:12px}
+.pc-side>*{margin:0!important}
+.pc-side>.mission-card{display:block}
+#practiceCard:has(>#coefficientEntry:is(.hidden,[hidden])) .pc-side>#atomCounter,#practiceCard.gate-on .pc-side>#atomCounter{display:none!important}
 #practiceCard.gate-on,#practiceCard.follow-on{grid-template-columns:minmax(0,880px);justify-content:center}
+#practiceCard.gate-on>.pc-side,#practiceCard.follow-on>.pc-side{grid-column:1;grid-row:auto}
 }
 .modes button.active .dd-start{background:#fff;color:#3c47b8}
 .modes button[data-bench]{--tint:#eaf7f3;--bg:#eaf7f3;--c1:#53c2a5;--c2:#3a9db3;--glow:#53c2a566}
@@ -2066,4 +2067,13 @@ if(window.ddTour)ddTour.init({id:'reactions',button:'#tourSlot',isNew:()=>!progr
 </style>
 <script>/* button standard: hide Check / Hint / Show answer while Next question shows (every path that finishes a problem un-hides #nextQuestion) */(()=>{const n=document.getElementById('nextQuestion');if(!n)return;const f=()=>document.body.classList.toggle('rr-done',!n.hidden);new MutationObserver(f).observe(n,{attributes:true,attributeFilter:['hidden']});f()})();</script>
 <script>/* "How we solve it in class" card: added after every Show answer step (guided steps, ionic steps, the reaction gate) and every finished problem. Wraps the final reveal and awardProblem, after all the other wrappers. */(()=>{if(typeof reveal!=='function'||typeof showMethod!=='function')return;const r=reveal;reveal=function(){const busy=state.busy;r.apply(this,arguments);if(state.assisted&&!busy)showMethod()};const a=awardProblem;awardProblem=function(){a.apply(this,arguments);if(state.completed)showMethod()};const b=document.getElementById('reveal');if(b)b.onclick=()=>reveal()})();</script>
+<script id="deskSide">/* Desktop (1100 px and wider): the mission, the guided-practice tip, the game plan and the atom counter move into a right-hand column of the play card (.pc-side), so the question, answer boxes and Check sit higher. Below 1100 px they go back to their places (a comment marks each spot), so phones and tablets are unchanged. */
+(function(){var card=document.getElementById("practiceCard");if(!card||!window.matchMedia)return;var mq=matchMedia("(min-width:1100px)"),side=document.createElement("div"),marks=[];side.className="pc-side";
+function nodes(){return [card.querySelector(".mission-card"),document.getElementById("tryThreeA"),card.querySelector(".mode-directions"),document.getElementById("atomCounter")]}
+function place(){var ns=nodes(),i,n;for(i=0;i<ns.length;i++){n=ns[i];if(n&&!marks[i]&&n.parentNode!==side){marks[i]=document.createComment("desk-"+i);n.parentNode.insertBefore(marks[i],n)}}
+ if(mq.matches){if(!side.parentNode){var row=card.querySelector(".filter-row")||card.querySelector(".pc-head");if(!row)return;card.insertBefore(side,row.nextSibling)}for(i=0;i<ns.length;i++)if(ns[i]&&ns[i].parentNode!==side)side.appendChild(ns[i])}
+ else{for(i=0;i<ns.length;i++){n=ns[i];if(n&&marks[i]&&marks[i].parentNode&&n.parentNode===side)marks[i].parentNode.insertBefore(n,marks[i].nextSibling)}if(side.parentNode)side.parentNode.removeChild(side)}}
+function later(){setTimeout(place,0)}if(mq.addEventListener)mq.addEventListener("change",place);else if(mq.addListener)mq.addListener(place);
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",later);else later();addEventListener("load",later)})();
+</script>
 </body></html>
